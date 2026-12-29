@@ -6,7 +6,7 @@ import httpx2
 import pytest
 from google.genai import errors
 
-from backend.llm.provider_manager import (AllProvidersFailedError,
+from llm.provider_manager import (AllProvidersFailedError,
                                           ProviderManager)
 
 REQUEST = httpx.Request("POST", "https://example.test")

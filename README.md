@@ -27,9 +27,9 @@ Add your Gemini and Groq API keys to `.env`. Never commit this file.
 ## Usage
 
 ```powershell
-python -m backend.llm.gemini_client      # test Gemini (uses quota)
-python -m backend.llm.groq_client        # test Groq (uses quota)
-python -m backend.llm.provider_manager   # primary with fallback (uses quota)
+python -m llm.gemini_client      # test Gemini (uses quota)
+python -m llm.groq_client        # test Groq (uses quota)
+python -m llm.provider_manager   # primary with fallback (uses quota)
 python -m pytest -v                      # mocked tests (no quota)
 ```
 

@@ -9,8 +9,8 @@ import groq
 import httpx2
 from google.genai import errors as gemini_errors
 
-from backend.config.settings import Settings, load_settings
-from backend.llm import gemini_client, groq_client
+from config import Settings, load_settings
+from llm import gemini_client, groq_client
 
 logger = logging.getLogger(__name__)
 

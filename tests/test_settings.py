@@ -1,7 +1,6 @@
 import pytest
-from pydantic import ValidationError
 
-from backend.config.settings import Settings, load_settings
+from config import ConfigError, load_settings
 
 VALID_ENV = """GEMINI_API_KEY=fake-gemini-key
 GROQ_API_KEY=fake-groq-key
@@ -13,8 +12,9 @@ GROQ_MODEL=test-groq-model
 @pytest.fixture(autouse=True)
 def clean_environment(monkeypatch):
     """OS variables override .env, so remove them during these tests."""
-    for name in Settings.model_fields:
-        monkeypatch.delenv(name.upper(), raising=False)
+    for name in ("GEMINI_API_KEY", "GROQ_API_KEY", "GEMINI_MODEL",
+                 "GROQ_MODEL", "PRIMARY_LLM"):
+        monkeypatch.delenv(name, raising=False)
 
 
 def write_env(folder, text):
@@ -23,25 +23,26 @@ def write_env(folder, text):
     return path
 
 
-def test_loads_values_and_masks_keys(tmp_path):
+def test_loads_values_and_hides_keys(tmp_path):
     settings = load_settings(write_env(tmp_path, VALID_ENV))
     assert settings.primary_provider == "gemini"
-    assert settings.gemini_model == "test-gemini-model"
-    assert "fake-gemini-key" not in str(settings)
+    assert settings.fallback_provider == "groq"
+    assert "fake-gemini-key" not in repr(settings)
 
 
 def test_os_variable_overrides_file(tmp_path, monkeypatch):
-    monkeypatch.setenv("GROQ_MODEL", "from-os")
+    monkeypatch.setenv("PRIMARY_LLM", "groq")
     settings = load_settings(write_env(tmp_path, VALID_ENV))
-    assert settings.groq_model == "from-os"
+    assert settings.primary_provider == "groq"
+    assert settings.fallback_provider == "gemini"
 
 
 @pytest.mark.parametrize("extra_line", [
     "GEMINI_API_KEY=",
-    "PRIMARY_PROVIDER=groq",    # same as the fallback
-    "PRIMARY_PROVIDER=unknown",
+    "GROQ_API_KEY=your_groq_api_key",  # untouched placeholder
+    "PRIMARY_LLM=unknown",
 ])
 def test_rejects_bad_configuration(tmp_path, extra_line):
     path = write_env(tmp_path, VALID_ENV + extra_line + "\n")
-    with pytest.raises(ValidationError):
+    with pytest.raises(ConfigError):
         load_settings(path)

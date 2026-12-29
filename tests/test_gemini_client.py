@@ -2,7 +2,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from backend.llm.gemini_client import generate_text
+from llm.gemini_client import generate_text
 
 
 def test_returns_text_and_sends_model_and_prompt(settings):

@@ -2,7 +2,7 @@
 
 import pytest
 
-from backend.config.settings import Settings
+from config import Settings
 
 
 @pytest.fixture

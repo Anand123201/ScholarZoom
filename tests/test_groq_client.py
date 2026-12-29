@@ -2,7 +2,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from backend.llm.groq_client import generate_text
+from llm.groq_client import generate_text
 
 
 def fake_client(content):

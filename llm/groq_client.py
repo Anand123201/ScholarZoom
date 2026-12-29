@@ -2,7 +2,7 @@
 
 from groq import Groq
 
-from backend.config.settings import Settings, load_settings
+from config import Settings, load_settings
 
 
 def generate_text(prompt: str, settings: Settings,
@@ -10,7 +10,7 @@ def generate_text(prompt: str, settings: Settings,
     """Send one prompt to Groq and return the reply text."""
     if client is None:
         client = Groq(
-            api_key=settings.groq_api_key.get_secret_value(),
+            api_key=settings.groq_api_key,
             timeout=30.0,   # seconds
             max_retries=0,  # no hidden retries
         )
