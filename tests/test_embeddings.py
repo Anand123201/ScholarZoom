@@ -36,3 +36,15 @@ def test_counts_texts_longer_than_the_limit():
     texts = ["one two", "1 2 3 4 5 6"]
 
     assert count_truncated(texts, model=FakeModel()) == 1
+    
+def test_count_tokens_leaves_out_special_tokens():
+    from unittest.mock import MagicMock
+
+    from retrieval.embeddings import count_tokens
+
+    model = MagicMock()
+    model.tokenizer.return_value = {"input_ids": [1, 2, 3]}
+
+    assert count_tokens("x", model=model) == 3
+    model.tokenizer.assert_called_once_with(
+        "x", add_special_tokens=False, verbose=False)

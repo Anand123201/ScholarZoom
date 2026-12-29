@@ -28,7 +28,13 @@ def embed_texts(texts: list[str], model=None) -> np.ndarray:
                            convert_to_numpy=True, show_progress_bar=False)
     return np.asarray(vectors, dtype="float32")
 
-
+def count_tokens(text: str, model=None) -> int:
+    """Count a text's tokens, without the 2 special tokens the model adds."""
+    if model is None:
+        model = get_model()
+    # verbose=False: we often measure long text on purpose, so don't warn
+    return len(model.tokenizer(text, add_special_tokens=False,
+                               verbose=False)["input_ids"])
 def count_truncated(texts: list[str], model=None) -> int:
     """Count texts too long for the model, whose endings it would ignore."""
     if model is None:
