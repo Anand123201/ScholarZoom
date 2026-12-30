@@ -1,0 +1,19 @@
+[theme]
+base = "light"
+primaryColor = "#2447D8"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F6FC"
+textColor = "#14213D"
+borderColor = "#D8DFEE"
+baseFontSize = 18
+baseRadius = "medium"
+font = "Figtree:https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap"
+
+[theme.sidebar]
+backgroundColor = "#F3F6FC"
+
+[server]
+maxUploadSize = 50
+
+[browser]
+gatherUsageStats = false
